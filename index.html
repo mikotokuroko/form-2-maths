@@ -309,7 +309,7 @@ function unlock(){
  modal.lastElementChild.remove();
  const field=$('pass'),form=$('gate'),btn=$('openKey'),warn=$('warning');
  field.focus();$('back').onclick=()=>modal.close();
- modal.addEventListener('close',()=>{field.value='';form.remove()},{once:true});
+ function cleanup(){if(modal.open && form.isConnected)return;field.value='';form.remove();modal.removeEventListener('close',cleanup)} modal.addEventListener('close',cleanup);
  form.onsubmit=async e=>{
  e.preventDefault();if(btn.disabled)return;btn.disabled=true;warn.textContent='';
  try{
