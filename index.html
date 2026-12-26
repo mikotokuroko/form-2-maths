@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Form 2 Mathematics · Mid-year mock exam</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182d32;--muted:#607377;--edge:#dce4e3;--green:#08695c;--tint:#e1f4ee;--orange:#a0550a;--bg:#f4f7f6;--white:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{background:transparent;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:36px;padding:0 10px;font-size:14px;font-weight:550;border:1px solid transparent;border-radius:9px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #73c6b4;outline-offset:1px}
+@media(hover:hover){button:enabled:hover{background:#edf2f1;color:var(--green)}button.primary:enabled:hover{background:#085448;color:white}}
+button.primary{color:#fff;background:var(--green);padding:0 18px;min-height:42px}
+.outline{border-color:#d5dedc;background:#fff;min-height:40px;padding:0 14px}
+.icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.square{padding:0;width:36px;flex:none}
+.row,header,.brand,.timer,.navhead,.controls,.foot,.tools,.bot,.status,.actions,.group{display:flex;align-items:center;gap:10px}
+h1,h2,h3,p{margin:0}
+header{padding:0 3.2vw;height:78px;background:white;border-bottom:1px solid var(--edge);gap:18px}
+.brand{gap:13px;margin-right:auto}
+.logo{width:43px;height:43px;display:block}
+h1{font-size:18px;line-height:1.32;letter-spacing:-.55px}
+.sub,.small,.status,.total{font-size:13px;color:var(--muted)}
+.timer{gap:6px;font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;letter-spacing:.35px;border-right:1px solid var(--edge);padding-right:17px}
+.timer>.icon{margin-right:2px}.timer button{color:var(--green);background:var(--tint);width:31px;min-height:31px;border-radius:50%;margin-left:5px}
+.timer button .icon{width:15px;height:15px;fill:currentColor}
+.layout{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:clamp(28px,4vw,65px);padding:32px 4vw 20px}
+aside{position:sticky;top:15px;max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:thin}
+.side{background:white;border:1px solid var(--edge);border-radius:16px;padding:21px 19px}
+.navhead,.foot,.bot,.actions{justify-content:space-between}
+h2{font-size:17px;letter-spacing:-.35px}
+#count{color:var(--green);font-size:14px;font-weight:600}
+.track{margin:12px 0 6px;height:6px;border-radius:8px;background:#e9efee;overflow:hidden}
+#progress{height:100%;background:#159c81;transition:width .2s}
+.section{display:flex;justify-content:space-between;align-items:baseline;margin:23px 0 11px;font-size:14px;font-weight:650}
+.section span{font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button{width:100%;position:relative;font-size:14px;font-weight:500;padding:0;border:1px solid var(--edge);border-radius:8px;min-height:35px;aspect-ratio:1}
+.grid button.done,.dot.done{background:var(--tint);border-color:#c5e8de;color:var(--green)}
+.grid button.current{background:var(--green);color:white;border-color:var(--green);font-weight:650}
+.grid button.flagged:after,.dot.flagged{background:#eea330;border:2px solid white;border-radius:50%;width:11px;height:11px;box-sizing:border-box}
+.grid button.flagged:after{position:absolute;content:"";right:-3px;top:-3px}
+.legend{display:flex;justify-content:space-between;border-top:1px solid var(--edge);margin-top:21px;padding-top:15px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;border-radius:3px;width:10px;height:10px;margin-right:6px;vertical-align:middle;border:1px solid}
+.sideLinks{margin-top:12px;display:grid;gap:2px;color:#53696b}
+.sideLinks button{justify-content:flex-start;padding-left:14px;gap:11px}
+main{min-width:0}
+.actions{margin-bottom:17px}
+.kicker{font-size:11px;letter-spacing:1.65px;font-weight:700;color:var(--green);text-transform:uppercase}
+h3{font-size:27px;letter-spacing:-1px;line-height:1.35}
+.mark{font-weight:550;color:#526669;background:#e5ecea;border-radius:6px;padding:3px 9px;font-size:13px}
+#flag{color:#596e71}
+#flag.active{color:var(--orange);background:#fff1d9}
+#flag.active svg{fill:#f8ba53}
+.card{border:1px solid var(--edge);border-radius:16px;background:white;box-shadow:0 2px 3px #182d3204;overflow:hidden}
+#question{padding:23px 28px 24px}
+.prompt{font-size:18px;line-height:1.6;letter-spacing:-.15px}
+.formula{font:italic 27px/1.9 Georgia,serif;margin:12px 0 17px;letter-spacing:.2px;overflow-wrap:anywhere}
+.fraction{display:inline-flex;vertical-align:middle;align-items:stretch;flex-direction:column;text-align:center;line-height:1.16;margin:4px 2px;font:italic 1em/1.16 Georgia,serif}
+.fraction span{padding:0 5px 2px}
+.fraction span+span{border-top:1.4px solid currentColor;padding:2px 5px 0}
+.pair{display:inline-flex;align-items:center;gap:6px;font-size:.88em;line-height:1.5}
+.pair:before{content:"{";font:normal 3.2em/.9 Georgia,serif;transform:scaleX(.7)}
+.figure{width:min(100%,330px);display:block;margin:6px auto}
+.figure text{font:italic 17px Georgia,serif;fill:var(--ink)}
+.figure+small{display:block;text-align:center;color:var(--muted);margin:0 auto 16px}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:18px}
+#fields.long{grid-template-columns:1fr}
+.field{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+input,textarea{border:1px solid #cdd9d7;border-radius:9px;background:#fcfdfd;min-width:0;flex:1;padding:10px 13px;font-size:16px;font-weight:400;line-height:1.45}
+textarea{resize:vertical;min-height:72px}
+::placeholder{color:#859494}
+.choice{justify-content:space-between;padding:7px 0;flex-wrap:wrap}
+.choice button{min-width:70px}
+.choice button.active{color:var(--green);background:var(--tint);border-color:var(--green)}
+.board{margin-top:18px}
+.tools{padding:10px 15px;border-bottom:1px solid var(--edge);justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tools strong{font-size:14px;letter-spacing:-.15px;margin:0 auto 0 4px}
+.group{gap:3px}
+.group+.group{border-left:1px solid var(--edge);padding-left:9px;margin-left:5px}
+.group button.active,.square.active{background:var(--tint);color:var(--green)}
+.swatch{width:28px;min-height:32px;padding:0}
+.swatch span{display:block;width:17px;height:17px;border-radius:50%;background:var(--color)}
+.swatch[aria-pressed=true] span{outline:1.6px solid var(--color);outline-offset:2px}
+#zoomLevel{font-size:13px;font-variant-numeric:tabular-nums;min-width:48px;padding:0}
+#viewport{position:relative;overflow:auto;overscroll-behavior:contain;max-height:clamp(255px,37vh,480px);scrollbar-width:thin;min-height:230px}
+#pad{display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;width:100%;-webkit-touch-callout:none}
+#pad.hand{cursor:grab}
+#pad.erase{cursor:cell}
+#pad path{pointer-events:none}
+#hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;color:#758a89;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.bot{border-top:1px solid var(--edge);padding:4px 12px;gap:4px}
+.bot button{font-size:13px;color:var(--muted);min-height:32px}
+.bot .icon{width:16px;height:16px}
+.status{gap:6px;font-size:12px}
+.status .icon{width:16px}
+.foot{margin-top:20px;gap:5px}
+.foot .outline{background:transparent}
+#solution{margin-top:16px;border-radius:12px;background:var(--tint);padding:19px 22px;line-height:1.65}
+#solution .row{margin-top:14px;flex-wrap:wrap}
+#solution button{background:white;border:1px solid #b8d4ca}
+#solution button.active{background:var(--green);color:white}
+dialog{margin:auto;border:0;color:var(--ink);border-radius:18px;width:min(460px,92vw);padding:25px;box-shadow:0 16px 50px #16262629}
+dialog::backdrop,#shade{background:#0c242968}
+dialog h2{font-size:21px}
+dialog p{margin:14px 0;color:#465c60}
+dialog .foot{justify-content:flex-end;gap:10px;flex-wrap:wrap}
+dialog .primary.danger{background:#ab3229}
+dialog ul{padding-left:20px}dialog li{margin-bottom:10px}
+#menu,#closeNav,#shade,#printout,[hidden]{display:none!important}
+body.focus{overflow:hidden}
+.focus .layout{display:block;position:fixed;inset:0;background:var(--bg);padding:12px;max-width:none}
+.focus main{height:100%;display:flex;flex-direction:column}
+.focus header,.focus aside,.focus .actions,.focus #fields,.focus .foot,.focus #solution,.focus #hint{display:none!important}
+.focus #question{flex:none;max-height:27dvh;overflow:auto;padding:10px 20px}
+.focus .prompt{font-size:16px}
+.focus .formula{display:inline-block;margin:0 0 0 15px;font-size:20px;vertical-align:middle}
+.focus .board{flex:1;display:flex;flex-direction:column;margin-top:10px}
+.focus #viewport{max-height:none;min-height:0;flex:1}
+@media(min-width:1400px){.layout{padding-inline:30px}}
+@media(max-width:1150px){.layout{gap:25px;padding:24px;grid-template-columns:235px minmax(0,1fr)}.side{padding:17px 14px}.grid{gap:7px}.tools strong{display:none}.tools{gap:1px;padding:9px}.group+.group{padding-left:5px;margin-left:2px}.group{gap:1px}}
+@media(max-width:950px){
+.layout{display:block;padding:20px max(16px,4vw)}aside{position:fixed;inset:0 auto 0 0;width:287px;background:#fff;padding:14px;z-index:4;max-height:none;display:none}
+.navOpen aside{display:block}.navOpen #shade{display:block!important;position:fixed;inset:0;z-index:3}.navOpen{overflow:hidden}
+#menu,#closeNav{display:inline-flex!important}.side{border:none;padding:6px}.grid{gap:10px}.grid button{min-height:38px}
+header{height:70px;padding:0 3vw;gap:12px}.logo{display:none}.group{gap:3px}
+}
+@media(max-width:640px){
+header{height:64px;gap:7px;padding:0 10px}h1{font-size:15px}.sub{font-size:11px}.timer{font-size:14px;gap:2px;border:none;padding:0}
+.timer>.icon,.wide{display:none}.timer button{margin-left:4px;min-height:28px;width:28px}
+header button.primary{min-height:36px;padding:0 12px;font-size:13px}
+.layout{padding:16px 12px}.actions{margin-bottom:12px}h3{font-size:22px}.kicker{font-size:10px}
+#flag{font-size:13px;gap:4px;padding:0 5px}.mark{padding:3px 6px;font-size:12px}
+#question{padding:17px}.prompt{font-size:16px}.formula{font-size:23px;margin:12px 0}.board{margin-top:13px}.card{border-radius:13px}
+.tools{padding:6px 8px;gap:3px}.tools .group{gap:2px}.tools .group:nth-of-type(4){border:none;padding:0;margin:0}
+.tools .group:nth-of-type(3){margin-left:auto}.tools .group:last-child{margin-left:auto}
+#viewport{max-height:40dvh;min-height:240px}#hint{font-size:13px}.bot{padding:3px 5px}.bot button{padding:0 6px}.foot{margin-top:15px}.foot button{padding:0 12px}
+.field{gap:8px}.focus .layout{padding:5px}.focus #question{padding:8px 12px}.status{font-size:11px}
+}
+@media(max-width:399px){h1{max-width:80px}.sub{display:none}.tools .square{width:32px}.swatch{width:25px}#flag span{display:none}.foot .primary{padding:0 12px}.status .icon{display:none}.foot .status{max-width:64px;text-align:center}}
+@media print{body{background:white;color:black}header,.layout,dialog,#shade{display:none!important}#printout{display:block!important}.sheet{break-before:page}.sheet:first-child{break-before:auto}.sheet h2{margin-bottom:16px}.sheet .prompt{font-size:16px}.sheet p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.sheet>svg{display:block;width:100%;break-inside:avoid;border:1px solid #ccd5d4}.sheet .formula{font-size:22px}}
+</style></head>
+<body>
+<header>
+<button class="square" id="menu" aria-label="All questions"></button>
+<div class="brand"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#08695c"/><path d="M7 22h5l5 12 7-24h12" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="m25 21 9 9m0-9-9 9" stroke="#98ebca" stroke-width="2.6" stroke-linecap="round"/></svg>
+<div><h1>Form 2 Mathematics</h1><div class="sub">Mid-year mock exam <span class="wide">· 100 marks</span></div></div></div>
+<div class="timer"><span id="clock">75:00</span><button id="play" class="square"></button></div>
+<button class="primary" id="finish">Finish<span class="wide">paper</span></button>
+</header>
+<div class="layout">
+<div id="shade"></div>
+<aside aria-label="Question navigation">
+<div class="side">
+<div class="navhead"><h2>Questions</h2><span id="count"></span><button class="square" id="closeNav" aria-label="Close navigation"></button></div>
+<div class="track"><div id="progress"></div></div>
+<div class="small" id="progressText"></div>
+<div class="section">Section A <span class="small">51 marks</span></div><div id="A" class="grid"></div>
+<div class="section">Section B <span class="small">49 marks</span></div><div id="B" class="grid"></div>
+<div class="legend"><span><i class="dot done"></i>Attempted</span><span><i class="dot flagged"></i>Flagged</span></div>
+</div>
+<div class="sideLinks"><button id="help">Instructions</button><button id="print">Print / Save PDF</button><button id="reset">Restart paper</button></div>
+</aside>
+<main>
+<div class="actions"><div><div class="kicker" id="section"></div><div class="row"><h3 id="number"></h3><span class="mark" id="marks"></span></div></div><button id="flag"></button></div>
+<div class="card" id="question"><div class="prompt" id="prompt"></div><div id="fields"></div></div>
+<div class="board card">
+<div class="tools"><strong>Working space</strong>
+<div class="group"><button id="pen" class="square"></button><button id="eraser" class="square"></button><button id="hand" class="square"></button></div>
+<div id="inks" class="group"></div>
+<div class="group"><button id="undo" class="square"></button><button id="redo" class="square"></button></div>
+<div class="group"><button id="minus" class="square"></button><button id="zoomLevel">100%</button><button id="plus" class="square"></button></div>
+<div class="group"><button id="expand" class="square"></button></div>
+</div>
+<div id="viewport"><svg id="pad" xmlns="http://www.w3.org/2000/svg" aria-label="Handwriting area" role="img"><defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.12" fill="#d5dfde"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/><g id="strokes" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg><span id="hint">Write or draw here</span></div>
+<div class="bot"><button id="more">Add space</button><button id="clear">Clear</button></div>
+</div>
+<div id="solution" hidden></div>
+<div class="foot"><button id="prev" class="outline">Previous</button><div id="status" class="status"></div><button id="next" class="primary"></button></div>
+</main></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="printout"></div>
+<script>
+'use strict';
+const f=(n,d)=>'<span class="fraction"><span>'+n+'</span><span>'+d+'</span></span>';
+const eq=t=>'<div class="formula">'+t+'</div>';
+const pair=(a,b)=>'<span class="pair"><span>'+a+'<br>'+b+'</span></span>';
+const diagram=(label,paths,labels)=>'<svg class="figure" role="img" aria-label="'+label+'" viewBox="0 0 370 226"><g stroke="#253655" fill="none" stroke-width="2" stroke-linejoin="round">'+paths+'</g>'+labels.map(([x,y,l])=>'<text x="'+x+'" y="'+y+'">'+l+'</text>').join('')+'</svg>';
+const tri1=diagram('Triangle ABC with D on AB and E on AC. DE is parallel to BC.',
+'<path d="M36 192L177 24L336 192Z M120.6 91.2H240.6"/><path stroke="#4b53d8" d="M145 91A24 24 0 0 0 136 73"/>',
+[[170,18,'A'],[17,206,'B'],[341,206,'C'],[101,89,'D'],[247,92,'E'],[148,84,'50°']]);
+const cross=diagram('Segments AC and BD cross at E. Triangle ABE has angles 48° and 67° at A and B. Angle ECD is 54°. The angle at D is x°.',
+'<path d="M40 31H218L147 198H292Z"/>',
+[[24,29,'A'],[222,28,'B'],[303,209,'C'],[127,211,'D'],[180,125,'E'],[86,53,'48°'],[171,53,'67°'],[234,188,'54°'],[168,187,'x°']]);
+const right=diagram('Right triangle ABC with right angle at A and perpendicular AD to BC.',
+'<path d="M34 188L142 44L334 188Z M142 44V188 M133 56L145 65L154 53 M142 173H157V188"/>',
+[[135,32,'A'],[14,198,'B'],[340,199,'C'],[136,211,'D']]);
+const graph=diagram('The line crosses the y-axis at 2 and passes through P(4, 8).',
+'<path d="M17 185H343l-9 -5m9 5l-9 5M88 211V15l-5 9m5 -9l5 9"/><path stroke="#4654dc" stroke-width="2.8" d="M27 187.5L293 24.7"/><circle cx="256" cy="47.6" r="4" fill="#4654dc" stroke="none"/><path d="M83 150.65h10"/>',
+[[350,191,'x'],[72,19,'y'],[68,204,'O'],[66,155,'2'],[265,60,'P(4, 8)']]);
+const sim=diagram('B, C and D lie on one straight line. The marked angles BAC and BDA are equal.',
+'<path d="M32 196L188 14L332 196Z M188 14L224 196"/><path stroke="#4654dc" d="M168.5 36.8A30 30 0 0 0 193.8 43.4 M302 196A30 30 0 0 1 313.4 172.5"/>',
+[[173,14,'A'],[12,206,'B'],[217,218,'C'],[338,207,'D']]);
+const paper=[];
+function q(m,p,a,s,fig=''){paper.push({m,p,a,s,fig})}
+q(2,'Expand and simplify.'+eq('(3<i>x</i> − '+f('<i>y</i>', '2')+')²'),['Answer'],
+'Use (a − b)² = a² − 2ab + b². The middle term is −2(3x)(y/2) = −3xy. The result is <b>9x² − 3xy + y²/4</b>.');
+q(4,'Factorise each expression completely.'+eq('(a) &nbsp; 6a³b − 9a²<br>(b) &nbsp; 2xy − x(3 − y)'),['(a)','(b)'],
+'(a) Take out 3a² to get <b>3a²(2ab − 3)</b>.<br>(b) 2xy − 3x + xy = <b>3x(y − 1)</b>.');
+q(2,'Find the constants A and B for which this identity holds.'+eq('3x² + (Ax − 4)x − B ≡ 11x² − 4x + 7'),['A =','B ='],
+'Matching coefficients gives 3 + A = 11 and −B = 7. Hence <b>A = 8, B = −7</b>.');
+q(7,'Simplify each expression. Assume all denominators and divisors are non-zero.'+eq('(a) &nbsp; '+f('15a³b⁵','20a⁷b²')+'<br>(b) &nbsp; '+f('5y','4x − 1')+' + '+f('2y','1 − 4x')+'<br>(c) &nbsp; '+f('12 − 4n','3')+' ÷ '+f('n − 3','6')),['(a)','(b)','(c)'],
+'(a) Subtract the indices to get <b>3b³/(4a⁴)</b>.<br>(b) Reverse the sign of the second denominator to obtain <b>3y/(4x − 1)</b>.<br>(c) −4(n − 3)/3 × 6/(n − 3) = <b>−8</b>.');
+q(2,'Find the value of y when x = '+f('1','3')+'.'+eq('y = '+f('x + 1','x − 1')+' − '+f('x − 1','x + 1')),['y ='],
+'At x = 1/3 the fractions are −2 and −1/2. Hence y = −2 + 1/2 = <b>−3/2</b>.');
+q(5,'Make the letter in square brackets the subject of each formula.'+eq('(a) &nbsp; 5a = c(2b − 3) &nbsp; [b]<br>(b) &nbsp; 4 = '+f('3','h')+' − '+f('2','k')+' &nbsp; [h]'),['(a) b =','(b) h ='],
+'(a) 2bc = 5a + 3c gives <b>b = (5a + 3c)/(2c)</b>.<br>(b) 3/h = (4k + 2)/k gives <b>h = 3k/(4k + 2)</b>, where the denominators are non-zero.');
+q(2,'Does each ordered pair satisfy 3x − 4y + 2 = 0?',['(a) (6, 5)','(b) (−2, 1/2)'],
+'(a) 18 − 20 + 2 = 0, so <b>Yes</b>.<br>(b) −6 − 2 + 2 = −6, so <b>No</b>.');
+q(2,'Given that a ∶ c = 4 ∶ 9 and c ∶ b = 6 ∶ 5, find a ∶ b ∶ c in its simplest form.',['a ∶ b ∶ c'],
+'Use 18 for c. Then a = 8 and b = 15, giving <b>8 ∶ 15 ∶ 18</b>.');
+q(2,'Eight identical pumps empty a full tank in 6 hours. How long will five of these pumps take to empty the same full tank if they work at the same constant rate?',['Time'],
+'The work requires 8 × 6 = 48 pump-hours. Divide by 5 to get <b>9.6 hours (9 h 36 min)</b>.');
+q(2,'The positive quantities p and q are inversely proportional. If p increases by 25%, find the percentage change in q. State whether it increases or decreases.',['Change'],
+'The new q is 1/1.25 = 0.8 times its original value, a <b>20% decrease</b>.');
+q(2,'A bank exchanges GBP 1 for HKD 10.50 and EUR 1 for HKD 8.75. How many pounds can you get for EUR 216? Assume there are no fees.',['GBP'],
+'EUR 216 is worth HKD 1,890. Divide by 10.50 to get <b>GBP 180</b>.');
+q(3,'Mia, Sam and Jo share a box of beads. Mia receives '+f('3','8')+' of all the beads and Sam receives '+f('5','12')+' of all the beads. Jo takes the rest. Find the ratio of their shares in that order.',['Mia ∶ Sam ∶ Jo'],
+'In twenty-fourths the shares are 9, 10 and 24 − 9 − 10 = 5. The ratio is <b>9 ∶ 10 ∶ 5</b>.');
+q(3,'A tunnel measures 2.4 cm on a map with scale 1 ∶ 250 000. A car travels through the tunnel in 5 minutes at a constant speed. Find its speed in km/h.',['Speed (km/h)'],
+'2.4 × 250,000 cm = 6 km. The time is 5/60 h, so the speed is 6 ÷ (5/60) = <b>72 km/h</b>.');
+q(2,'Solve the simultaneous equations.'+eq(pair('x + 3y = 13','2x − y = 5')),['x =','y ='],
+'Double the first equation and subtract the second. Then 7y = 21, so <b>y = 3</b> and <b>x = 4</b>.');
+q(3,'A café buys 5 stools and a table for $1,450. Another café buys 8 identical stools and 2 identical tables for $2,540. Find the price of one stool.',['Price ($)'],
+'Twice the first order less the second gives 2 stools for $360. Each stool costs <b>$180</b>.');
+q(3,'D lies on AB and E lies on AC. Given that △ADE ∼ △ABC, ∠ADE = 50°, AD = 4 cm, DB = 6 cm and BC = 15 cm, find the following.',['(a) ∠ABC','(b) DE (cm)'],
+'(a) Corresponding angles give <b>50°</b>.<br>(b) AB = 10 cm. Thus DE = 15 × 4/10 = <b>6 cm</b>.',tri1);
+q(2,'AC and BD intersect at E. Given that ∠BAE = 48°, ∠ABE = 67° and ∠ECD = 54°, find x.',['x ='],
+'∠AEB = 180° − 48° − 67° = 65°. The vertically opposite angle CED is 65°. Hence x = 180 − 65 − 54 = <b>61</b>.',cross);
+q(3,'In △ABC, ∠BAC = 90° and AB ≠ AC. D lies on BC and AD ⟂ BC. Decide whether each similarity statement is true, paying attention to the order of the vertices.',['(a) △ABC ∼ △DBA','(b) △ACD ∼ △ABC','(c) △ADB ∼ △CDA'],
+'(a) <b>True</b>. A and D are right angles, and B is common.<br>(b) <b>False</b>. The right angle at D must correspond to A.<br>(c) <b>True</b>. Both have a right angle at D and ∠DAB = ∠DCA.',right);
+q(3,'Determine whether the following equation is an identity. Justify your answer.'+eq('4m(4m − 6) + 9 = (−4m − 3)²'),['Conclusion and reason'],
+'The left side is 16m² − 24m + 9. The right side is 16m² + 24m + 9. The coefficients of m differ, so it is <b>not an identity</b>. A counterexample such as m = 1 also works.');
+q(3,'The graph of ax = 3y + b − 1 cuts the y-axis at 2 and passes through P(4, 8). Find a and b.',['a =','b ='],
+'At (0, 2), 0 = 6 + b − 1, giving <b>b = −5</b>. At (4, 8), 4a = 24 − 5 − 1 = 18, so <b>a = 9/2</b>.',graph);
+q(4,'The positive numbers r and s satisfy the equation below.'+eq(f('r − 2s','3r + 2s')+' = '+f('1','5'))+'(a) Find r ∶ s. &nbsp; (2 marks)<br>(b) Hence find the value of '+f('rs','r² − s²')+'. &nbsp; (2 marks)',['(a) r ∶ s','(b) Value'],
+'(a) 5r − 10s = 3r + 2s, so 2r = 12s and <b>r ∶ s = 6 ∶ 1</b>.<br>(b) Substitute r = 6s to obtain 6s²/(36s² − s²) = <b>6/35</b>.');
+q(7,'Simplify each expression completely. Assume all denominators and divisors are non-zero.'+eq('(a) &nbsp; '+f('3a² + 24ab + 48b²','2ac + 8bc')+'<br>(b) &nbsp; '+f('5m − 2n','9m²')+' ÷ '+f('25m² − 4n²','6m³')+'<br>(c) &nbsp; '+f('3','3x − 2')+' − '+f('2','2x + 5')),['(a)','(b)','(c)'],
+'(a) 3(a + 4b)²/[2c(a + 4b)] = <b>3(a + 4b)/(2c)</b>.<br>(b) Multiply by the reciprocal and cancel 5m − 2n to get <b>2m/[3(5m + 2n)]</b>.<br>(c) The numerator is 3(2x + 5) − 2(3x − 2) = 19. The result is <b>19/[(3x − 2)(2x + 5)]</b>.');
+q(4,'(a) Solve the simultaneous equations. (2 marks)'+eq(pair('3x + 2y = 13','4x − y = 10'))+'(b) Hence solve the following system. (2 marks)'+eq(pair('3/a − 2/b = 13','4/a + 1/b = 10')),['(a) x, y','(b) a, b'],
+'(a) Add twice the second equation to the first to get 11x = 33. Thus <b>x = 3, y = 2</b>.<br>(b) Put x = 1/a and y = −1/b. Then <b>a = 1/3, b = −1/2</b>.');
+q(4,'(a) Factorise p − pq. (1 mark)<br>(b) Hence factorise completely. (3 marks)'+eq('25(1 − q)² − (p − pq)²'),['(a)','(b)'],
+'(a) <b>p(1 − q)</b>.<br>(b) Take out (1 − q)² and use the difference of two squares to obtain <b>(1 − q)²(5 − p)(5 + p)</b>.');
+q(3,'Anita lives 3 km from school. She walks the first half of the distance at 1.25 m/s and takes a bus for the other half at 30 km/h. The bus leaves as soon as she arrives. If she starts at 7:38 a.m., will she reach school by 8:00 a.m.? Show your calculation.',['Arrival and conclusion'],
+'The walk takes 1,500/1.25 = 1,200 s = 20 min. The bus takes 1.5/30 h = 3 min. She arrives at <b>8:01 a.m., one minute late</b>.');
+q(7,'On a plan, a 40 m path measures 2.5 cm.<br><br>(a) Express the scale in the form 1 ∶ n. (2 marks)<br>(b) A hall covers 5 cm² on the plan. A garden has 50% more actual area than the hall. The gardener plants one shrub per 48 m² of garden. Will there be more than 36 shrubs? Explain. (5 marks)',['(a) Scale','(b) Number and conclusion'],
+'(a) 2.5 cm ∶ 4,000 cm = <b>1 ∶ 1,600</b>.<br>(b) Each centimetre represents 16 m, so the hall covers 5 × 16² = 1,280 m². The garden covers 1.5 × 1,280 = 1,920 m². It needs 1,920/48 = <b>40 shrubs, so yes</b>.');
+q(7,'B, C and D lie on a straight line in that order. The marked angles satisfy ∠BAC = ∠BDA.<br><br>(a) Prove that △CBA ∼ △ABD. (3 marks)<br>(b) Given AB = 20 cm and BC = 16 cm, find CD. (4 marks)',['(a) Proof','(b) CD (cm)'],
+'(a) ∠CBA = ∠ABD since rays BC and BD coincide. Also ∠BAC = ∠BDA is given. Thus <b>△CBA ∼ △ABD by AA</b>.<br>(b) CB/AB = AB/BD, so BD = 20²/16 = 25 cm. Subtract BC to get <b>CD = 9 cm</b>.',sim);
+q(7,'A delivery service charges a fee F in dollars for a trip of n kilometres taking t minutes.'+eq('F = 18 + 2.4n + 0.6t')+'(a) Find the fee for 6 km at an average speed of 40 km/h. (3 marks)<br>(b) Make n the subject of the formula. (2 marks)<br>(c) A delivery starts at 16:45 and ends at 17:05. The fee is $49.20. Use (b) to find the distance. (2 marks)',['(a) Fee ($)','(b) n =','(c) Distance (km)'],
+'(a) t = 6/40 × 60 = 9 min. The fee is 18 + 14.40 + 5.40 = <b>$37.80</b>.<br>(b) <b>n = (F − 18 − 0.6t)/2.4</b>.<br>(c) t = 20 min, so n = (49.20 − 18 − 12)/2.4 = <b>8 km</b>.');
+const $=id=>document.getElementById(id),body=document.body;
+const paths={
+menu:'M3 5h18M3 12h18M3 19h18',closeNav:'M5 5l14 14M19 5L5 19',
+timer:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',play:'M6 4l13 8-13 8Z',pause:'M6 5h3v14H6zM15 5h3v14h-3z',
+pen:'M4 16L16 4a2.83 2.83 0 0 1 4 4L8 20l-6 2zM14 6l4 4M4 16l4 4',
+eraser:'M3 13 13 3a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-9 10H8l-5-5a2 2 0 0 1 0-3ZM8 8l9 9M11 21h10',
+hand:'M7 13V6a1.7 1.7 0 0 1 3.4 0v5-7.4a1.7 1.7 0 0 1 3.4 0V11 5a1.7 1.7 0 0 1 3.4 0v7-4a1.7 1.7 0 0 1 3.4 0v7c0 9-10 9-13 5l-5-7c-1.2-2 1.4-3.6 2.8-2Z',
+undo:'M9 5l-6 6 6 6M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6M21 11H10q-7 0-7 8',
+minus:'M5 12h14',plus:'M5 12h14M12 5v14',expand:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',shrink:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+clear:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+flag:'M5 21V4c6-4 8 4 15 0v11c-7 4-9-4-15 0',
+help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7.5v.5',
+print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h1',
+reset:'M4 4v6h6M4 10a8.4 8.4 0 1 1 1 7',
+prev:'M19 12H5m6-6-6 6 6 6',next:'M5 12h14m-6-6 6 6-6 6',
+saved:'M7 18H6a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9h-1M9 16l2 2 5-6'
+};
+const icon=name=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>';
+const titles={pen:'Pen',eraser:'Erase stroke',hand:'Pan',undo:'Undo',redo:'Redo',minus:'Zoom out',plus:'Zoom in',expand:'Full screen',zoomLevel:'Reset zoom',menu:'All questions',closeNav:'Close navigation'};
+function tool(id,symbol,label){
+ const b=$(id);b.title=label;b.setAttribute('aria-label',label);b.innerHTML=icon(symbol);
+}
+for(const [key,title] of Object.entries(titles))if(key!=='zoomLevel')tool(key,key,title);
+$('zoomLevel').title='Reset zoom';
+for(const key of ['help','print','reset','prev','clear','more','hint','clock'])$(key).insertAdjacentHTML(key==='clock'?'beforebegin':'afterbegin',icon(({more:'plus',clock:'timer',hint:'pen'})[key]||key));
+const key='f2-maths-midyear-v1';
+const empty=()=>({i:0,remaining:4500000,until:0,review:false,items:paper.map(q=>({values:q.a.map(()=>''),ink:[],height:600,flag:false,score:null}))});
+let state=empty(),local=true;
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.items?.length===28)state=saved}catch{}
+const current=()=>state.items[state.i];
+const attempted=a=>a.ink.length>0||a.values.some(t=>t.trim());
+const count=()=>state.items.filter(attempted).length;
+const graded=()=>state.items.filter(a=>a.score!==null).length;
+const score=()=>state.items.reduce((s,a)=>s+(a.score||0),0);
+const sect=i=>i<18?'A':'B';
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));local=true}catch{local=false}
+ $('status').innerHTML=local?icon('saved')+'Saved locally':'Storage full or blocked · Save PDF';
+}
+function nav(){
+ $('count').textContent=(state.review?graded():count())+' / 28';
+ $('progress').style.width=100*(state.review?graded():count())/28+'%';
+ $('progressText').textContent=state.review?'Marked · '+score()+' / 100 marks':'Questions attempted';
+ state.items.forEach((a,i)=>{
+ let b=$('q'+i);const done=state.review?a.score!==null:attempted(a);
+ b.className=[i===state.i?'current':'',done?'done':'',a.flag?'flagged':''].join(' ');
+ b.setAttribute('aria-current',i===state.i?'step':'false');
+ b.setAttribute('aria-label','Question '+(i+1)+(done?(state.review?', marked':', attempted'):'')+(a.flag?', flagged':''));
+ });
+ $('flag').innerHTML=icon('flag')+'<span>'+(current().flag?'Flagged':'Flag')+'</span>';
+ $('flag').classList.toggle('active',current().flag);
+ $('flag').setAttribute('aria-pressed',current().flag);
+ $('flag').setAttribute('aria-label',current().flag?'Remove flag':'Flag for review');
+}
+function change(){nav();save()}
+function hideNav(){body.classList.remove('navOpen')}
+$('menu').onclick=()=>body.classList.add('navOpen');
+$('shade').onclick=$('closeNav').onclick=hideNav;
+paper.forEach((q,i)=>{let b=document.createElement('button');b.textContent=i+1;b.id='q'+i;b.onclick=()=>show(i);$(sect(i)).append(b)});
+const promptHTML=q=>q.p+(q.fig?q.fig+'<small>Diagram not to scale</small>':'');
+function fields(){
+ const i=state.i,q=paper[i],a=current(),options=i===6?['Yes','No']:i===17?['True','False']:null;
+ const box=$('fields');box.replaceChildren();box.classList.toggle('long',!!options||i>=18);
+ q.a.forEach((label,j)=>{
+ const wrap=document.createElement('div'),l=document.createElement('label');
+ l.textContent=label;wrap.append(l);wrap.className='field';box.append(wrap);
+ if(options){
+ wrap.classList.add('choice');let div=document.createElement('div');div.className='row';wrap.append(div);
+ options.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.className='outline'+(a.values[j]===t?' active':'');b.setAttribute('aria-pressed',a.values[j]===t);
+ b.onclick=()=>{a.values[j]=a.values[j]===t?'':t;fields();change()};div.append(b)});
+ }else{
+ const entry=document.createElement(i>=18?'textarea':'input');
+ l.htmlFor=entry.id='answer'+j;entry.spellcheck=false;entry.autocomplete='off';entry.placeholder=i>=18?'Type working or write below':'Type your answer or write below';
+ entry.value=a.values[j];entry.oninput=()=>{a.values[j]=entry.value;change()};wrap.append(entry);
+ }
+ })
+}
+function solution(){
+ const b=$('solution'),q=paper[state.i];b.hidden=!state.review;if(b.hidden)return;
+ b.innerHTML='<h2>Worked solution</h2><p>'+q.s+'</p><div class="row">Marks awarded</div>';
+ for(let n=0;n<=q.m;n++){
+ let btn=document.createElement('button');btn.textContent=n;btn.className=current().score===n?'active':'';
+ btn.onclick=()=>{current().score=current().score===n?null:n;solution();change()};b.lastElementChild.append(btn)}
+}
+function show(i){
+ hideNav();state.i=i;const q=paper[i];
+ $('section').textContent='Section '+sect(i)+(i<18?' · Short questions':' · Show all working');
+ $('number').textContent='Question '+(i+1);$('marks').textContent=q.m+' marks';
+ $('prompt').innerHTML=promptHTML(q);fields();solution();
+ $('prev').disabled=i===0;$('next').innerHTML=(i===27?(state.review?'Summary':'Finish paper'):'Next question')+icon('next');
+ $('finish').innerHTML=state.review?'Summary':'Finish<span class="wide">paper</span>';
+ $('play').hidden=state.review;
+ zoom=1;viewport.scrollTop=viewport.scrollLeft=0;resize();draw();change();window.scrollTo(0,0)
+}
+$('flag').onclick=()=>{current().flag=!current().flag;change()};
+$('prev').onclick=()=>show(state.i-1);
+$('next').onclick=()=>state.i===27?finish():show(state.i+1);
+const modal=$('modal');
+function popup(title,html,actions){
+ modal.innerHTML='<div class="navhead"><h2 id="modalTitle">'+title+'</h2><button class="square" aria-label="Close">'+icon('closeNav')+'</button></div>'+html+'<div class="foot"></div>';
+ modal.querySelector('button').onclick=()=>modal.close();
+ for(let [name,fn,style] of actions){let b=document.createElement('button');b.className=style||'outline';b.textContent=name;b.onclick=()=>{modal.close();if(fn)fn()};modal.lastElementChild.append(b)}
+ modal.showModal();
+}
+$('help').onclick=()=>popup('Mid-year mock exam','<p>Form 2 Mathematics · 75 minutes · 100 marks</p><ul><li>Attempt all 28 questions. Press ▶ to start the optional timer. You can pause it or continue after time runs out.</li><li>Section A carries 51 marks. Give a clear final answer. In Section B, show your working for all 49 marks. Diagrams are illustrative.</li><li>Type in the blanks or write on the dotted paper. Use two fingers to zoom or move the paper. Use the hand tool to pan and the arrows to expand your workspace.</li><li>Any writing counts as an attempt. Flag unfinished questions. Finish to see solutions and mark your work.</li><li>Work stays in this browser. Save a PDF before changing devices or clearing browser data.</li></ul>',[['Got it',null,'primary']]);
+function finish(){
+ if(state.review){popup('Marking summary','<p><b>'+score()+' / 100 marks</b> · '+graded()+' of 28 questions marked.</p><p>Section A &nbsp; '+state.items.slice(0,18).reduce((s,a)=>s+a.score,0)+' / 51<br>Section B &nbsp; '+state.items.slice(18).reduce((s,a)=>s+a.score,0)+' / 49</p><p>Choose a mark below each worked solution. Unmarked questions count as zero.</p>',[['Back'],['Print / Save PDF',printPaper],...(graded()<28?[['Next unmarked',()=>show(state.items.findIndex(a=>a.score===null)),'primary']]:[])]);return}
+ let flagged=state.items.filter(a=>a.flag).length;
+ popup('Finish paper?','<p>You attempted <b>'+count()+' of 28</b> questions. '+flagged+' flagged.</p><p>Finish to stop the timer, reveal worked solutions and mark your answers. Your writing will stay on the page.</p>',[['Keep working'],['Finish and review',()=>{pause();state.review=true;show(0);$('solution').scrollIntoView({block:'nearest'})},'primary']])
+}
+$('finish').onclick=finish;
+$('reset').onclick=()=>popup('Restart paper?','<p>This clears your answers, handwriting, flags and marks on this device and resets the timer.</p>',[['Cancel'],['Clear and restart',()=>{state=empty();historyList=emptyHistory();tick();show(0)},'primary danger']]);
+function pause(){if(state.until)state.remaining=Math.max(0,state.until-Date.now());state.until=0;tick();save()}
+function tick(){
+ if(state.until){state.remaining=Math.max(0,state.until-Date.now());if(!state.remaining){state.until=0;save();if(!modal.open)popup('Time is up','<p>Your 75 minutes have ended. Your answers are saved on the page.</p>',[['Continue practice'],['Finish paper',finish,'primary']])}}
+ const s=Math.ceil(state.remaining/1000);
+ $('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ const name=state.until?'pause':'play';if($('play').dataset.mode!==name){tool('play',name,state.until?'Pause timer':'Start timer');$('play').dataset.mode=name}
+ $('play').disabled=s===0;
+}
+$('play').onclick=()=>{if(state.until)pause();else if(!state.review){state.until=Date.now()+state.remaining;tick();save()}};
+const pad=$('pad'),viewport=$('viewport'),ink=$('strokes'),WIDTH=960;
+let zoom=1,mode='pen',color='#1a3049',gesture=null,stroke=null,old=null,el=null,points=new Map();
+const emptyHistory=()=>paper.map(()=>({undo:[],redo:[]}));
+let historyList=emptyHistory();
+const hist=()=>historyList[state.i];
+function switchMode(name){mode=name;for(const id of ['pen','eraser','hand']){const active=name===id;$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',active)}
+ pad.setAttribute('class',mode==='hand'?'hand':mode==='eraser'?'erase':'')}
+for(const id of ['pen','eraser','hand'])$(id).onclick=()=>switchMode(id);
+for(const [c,name] of [['#1a3049','Black'],['#275ce4','Blue'],['#d44354','Red']]){
+ const b=document.createElement('button');b.className='swatch';b.title=name+' ink';b.setAttribute('aria-label',b.title);b.style.setProperty('--color',c);b.innerHTML='<span></span>';b.setAttribute('aria-pressed',c===color);
+ b.onclick=()=>{color=c;for(const btn of $('inks').children)btn.setAttribute('aria-pressed',btn===b);switchMode('pen')};$('inks').append(b)
+}
+function resize(){
+ let w=viewport.clientWidth;if(!w)return;
+ let h=Math.max(current().height,Math.ceil((parseFloat(getComputedStyle(viewport).minHeight)||0)*WIDTH/w),body.classList.contains('focus')?Math.ceil(viewport.clientHeight*WIDTH/w):0);
+ pad.setAttribute('viewBox','0 0 '+WIDTH+' '+h);pad.style.width=(zoom*100)+'%';pad.style.height=(w*zoom*h/WIDTH)+'px';
+ $('zoomLevel').textContent=Math.round(zoom*100)+'%';$('minus').disabled=zoom<=1;$('plus').disabled=zoom>=4;
+ $('hint').hidden=!!current().ink.length||zoom!==1||viewport.scrollTop>5||!!stroke;
+}
+new ResizeObserver(resize).observe(viewport);
+viewport.onscroll=()=>{$('hint').hidden=!!current().ink.length||zoom!==1||viewport.scrollTop>5||!!stroke};
+function zoomAt(value,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
+ const prev=zoom;zoom=Math.max(1,Math.min(4,value));let left=(viewport.scrollLeft+x)*zoom/prev-x,top=(viewport.scrollTop+y)*zoom/prev-y;
+ resize();viewport.scrollLeft=left;viewport.scrollTop=top;
+}
+$('minus').onclick=()=>zoomAt(zoom-.25);$('plus').onclick=()=>zoomAt(zoom+.25);$('zoomLevel').onclick=()=>zoomAt(1);
+viewport.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=viewport.getBoundingClientRect();zoomAt(zoom*Math.exp(-e.deltaY/180),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
+function expand(){const on=body.classList.toggle('focus');tool('expand',on?'shrink':'expand',on?'Exit full screen':'Full screen');resize()}
+$('expand').onclick=expand;
+$('more').onclick=()=>{current().height=pad.viewBox.baseVal.height+480;resize();save();viewport.scrollTop=viewport.scrollHeight-viewport.clientHeight};
+function line(s){
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('stroke',s.c);p.setAttribute('stroke-width',s.w);p.setAttribute('d',s.d);return p;
+}
+function draw(){ink.replaceChildren(...current().ink.map(line));$('undo').disabled=!hist().undo.length;$('redo').disabled=!hist().redo.length;viewport.onscroll()}
+function remember(before){hist().undo.push(before);if(hist().undo.length>75)hist().undo.shift();hist().redo=[];draw();change()}
+function travel(from,to){if(!hist()[from].length)return;hist()[to].push(current().ink);current().ink=hist()[from].pop();draw();change()}
+$('undo').onclick=()=>travel('undo','redo');$('redo').onclick=()=>travel('redo','undo');
+$('clear').onclick=()=>{if(!current().ink.length)return;let before=current().ink;current().ink=[];remember(before)};
+document.addEventListener('keydown',e=>{
+ if(modal.open)return;
+ if(e.key==='Escape'){if(body.classList.contains('focus'))expand();hideNav()}
+ if(e.target.matches('input,textarea'))return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}
+});
+function coords(e){const r=pad.getBoundingClientRect(),k=WIDTH/r.width;return [Math.round((e.clientX-r.left)*k*10)/10,Math.round((e.clientY-r.top)*k*10)/10]}
+function erase(e){
+ const [x,y]=coords(e),pt=pad.createSVGPoint();pt.x=x;pt.y=y;
+ for(let i=ink.children.length-1;i>=0;i--){let p=ink.children[i],s=current().ink[i];p.setAttribute('stroke-width',20*WIDTH/pad.getBoundingClientRect().width);
+ let hit=p.isPointInStroke(pt);p.setAttribute('stroke-width',s.w);
+ if(hit){current().ink.splice(i,1);p.remove();break}}
+}
+function measure(){let [a,b]=Array.from(points.values());if(!b)b=a;return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(b.x-a.x,b.y-a.y)}}
+function endStroke(cancel){
+ if(old){
+ if(cancel)current().ink=old;
+ else if(stroke){current().ink.push(stroke);current().height=Math.max(current().height,pad.viewBox.baseVal.height)}
+ const before=old;old=stroke=el=null;
+ if(!cancel&&before.length!==current().ink.length)remember(before);else draw()
+ }}
+pad.onpointerdown=e=>{
+ if(e.button!==0||[...points.values()].some(p=>p.type==='pen'))return;
+ e.preventDefault();pad.setPointerCapture(e.pointerId);
+ points.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
+ if(points.size>1||mode==='hand'){endStroke(true);gesture=measure();return}
+ old=current().ink.slice();
+ if(mode==='eraser'){erase(e);return}
+ let [x,y]=coords(e);stroke={d:'M'+x+' '+y+'l.01 .01',c:color,w:Math.min(5,Math.max(2.1,2.3*WIDTH/pad.getBoundingClientRect().width))};
+ el=line(stroke);ink.append(el);$('hint').hidden=true;
+};
+pad.onpointermove=e=>{
+ if(!points.has(e.pointerId))return;
+ points.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
+ if(gesture){let next=measure(),r=viewport.getBoundingClientRect();
+ if(next.d&&gesture.d)zoomAt(zoom*next.d/gesture.d,gesture.x-r.left,gesture.y-r.top);
+ viewport.scrollLeft+=gesture.x-next.x;viewport.scrollTop+=gesture.y-next.y;gesture=next;return}
+ if(!old)return;
+ if(!stroke){erase(e);return}
+ const samples=e.getCoalescedEvents?.()||[];
+ for(const ev of samples.length?samples:[e]){const [x,y]=coords(ev);stroke.d+='L'+x+' '+y}
+ el.setAttribute('d',stroke.d);
+};
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
+ if(!points.delete(e.pointerId))return;
+ if(points.size){gesture=measure();return}
+ gesture=null;endStroke(e.type==='pointercancel')
+};
+function printPaper(){
+ hideNav();const root=$('printout');root.replaceChildren();
+ paper.forEach((q,i)=>{const a=state.items[i],page=document.createElement('section');page.className='sheet';
+ page.innerHTML='<h2>Form 2 Mathematics · Section '+sect(i)+' · Q'+(i+1)+' &nbsp; ('+q.m+' marks)</h2><div class="prompt">'+promptHTML(q)+'</div>';
+ q.a.forEach((l,j)=>{let p=document.createElement('p');p.textContent=l+'   '+(a.values[j]||'____________________');page.append(p)});
+ const h=a.height,steps=Math.ceil(h/680);
+ for(let k=0;k<steps;k++){let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 '+k*680+' 960 '+Math.min(680,h-k*680));svg.setAttribute('fill','none');svg.setAttribute('stroke-linecap','round');svg.append(...a.ink.map(line));page.append(svg)}
+ if(state.review&&a.score!==null){let p=document.createElement('p');p.textContent='Self-assessment   '+a.score+' / '+q.m;page.append(p)}
+ root.append(page)});
+ window.print();
+}
+$('print').onclick=printPaper;
+window.onafterprint=()=>$('printout').replaceChildren();
+switchMode('pen');show(state.i);tick();setInterval(tick,500);
+</script></body></html>
