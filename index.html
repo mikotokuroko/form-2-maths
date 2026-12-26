@@ -23,7 +23,7 @@ header{padding:0 3.2vw;height:78px;background:white;border-bottom:1px solid var(
 h1{font-size:18px;line-height:1.32;letter-spacing:-.55px}
 .sub,.small,.status,.total{font-size:13px;color:var(--muted)}
 .timer{gap:6px;font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;letter-spacing:.35px;border-right:1px solid var(--edge);padding-right:17px}
-.timer>.icon{margin-right:2px}.timer button{color:var(--green);background:var(--tint);width:31px;min-height:31px;border-radius:50%;margin-left:5px}
+header button.primary{gap:4px}.timer>.icon{margin-right:2px}.timer button{color:var(--green);background:var(--tint);width:31px;min-height:31px;border-radius:50%;margin-left:5px}
 .timer button .icon{width:15px;height:15px;fill:currentColor}
 .layout{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:clamp(28px,4vw,65px);padding:32px 4vw 20px}
 aside{position:sticky;top:15px;max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:thin}
@@ -63,7 +63,7 @@ h3{font-size:27px;letter-spacing:-1px;line-height:1.35}
 .pair{display:inline-flex;align-items:center;gap:6px;font-size:.88em;line-height:1.5}
 .pair:before{content:"{";font:normal 3.2em/.9 Georgia,serif;transform:scaleX(.7)}
 .figure{width:min(100%,330px);display:block;margin:6px auto}
-.figure text{font:italic 17px Georgia,serif;fill:var(--ink)}
+.figure g{stroke:currentColor}.figure text{font:italic 17px Georgia,serif;fill:currentColor}
 .figure+small{display:block;text-align:center;color:var(--muted);margin:0 auto 16px}
 #fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:18px}
 #fields.long{grid-template-columns:1fr}
@@ -88,7 +88,7 @@ textarea{resize:vertical;min-height:72px}
 #pad{display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;width:100%;-webkit-touch-callout:none}
 #pad.hand{cursor:grab}
 #pad.erase{cursor:cell}
-#pad path{pointer-events:none}
+#pad path{pointer-events:none}#pad path[stroke="#1a3049"]{stroke:currentColor}#pad{color:inherit}
 #hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;color:#758a89;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
 .bot{border-top:1px solid var(--edge);padding:4px 12px;gap:4px}
 .bot button{font-size:13px;color:var(--muted);min-height:32px}
@@ -139,6 +139,7 @@ header button.primary{min-height:36px;padding:0 12px;font-size:13px}
 .field{gap:8px}.focus .layout{padding:5px}.focus #question{padding:8px 12px}.status{font-size:11px}
 }
 @media(max-width:399px){h1{max-width:80px}.sub{display:none}.tools .square{width:32px}.swatch{width:25px}#flag span{display:none}.foot .primary{padding:0 12px}.status .icon{display:none}.foot .status{max-width:64px;text-align:center}}
+@media(prefers-color-scheme:dark){.figure path[stroke="#4654dc"],.figure path[stroke="#4b53d8"]{stroke:#457cf0}}
 @media print{body{background:white;color:black}header,.layout,dialog,#shade{display:none!important}#printout{display:block!important}.sheet{break-before:page}.sheet:first-child{break-before:auto}.sheet h2{margin-bottom:16px}.sheet .prompt{font-size:16px}.sheet p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.sheet>svg{display:block;width:100%;break-inside:avoid;border:1px solid #ccd5d4}.sheet .formula{font-size:22px}}
 </style></head>
 <body>
@@ -191,8 +192,8 @@ const tri1=diagram('Triangle ABC with D on AB and E on AC. DE is parallel to BC.
 '<path d="M36 192L177 24L336 192Z M120.6 91.2H240.6"/><path stroke="#4b53d8" d="M145 91A24 24 0 0 0 136 73"/>',
 [[170,18,'A'],[17,206,'B'],[341,206,'C'],[101,89,'D'],[247,92,'E'],[148,84,'50°']]);
 const cross=diagram('Segments AC and BD cross at E. Triangle ABE has angles 48° and 67° at A and B. Angle ECD is 54°. The angle at D is x°.',
-'<path d="M40 31H218L147 198H292Z"/>',
-[[24,29,'A'],[222,28,'B'],[303,209,'C'],[127,211,'D'],[180,125,'E'],[86,53,'48°'],[171,53,'67°'],[234,188,'54°'],[168,187,'x°']]);
+'<path d="M49 31H244L173 198H282Z"/>',
+[[33,29,'A'],[249,28,'B'],[293,209,'C'],[153,211,'D'],[220,138,'E'],[93,53,'48°'],[198,53,'67°'],[228,188,'54°'],[187,188,'x°']]);
 const right=diagram('Right triangle ABC with right angle at A and perpendicular AD to BC.',
 '<path d="M34 188L142 44L334 188Z M142 44V188 M133 56L145 65L154 53 M142 173H157V188"/>',
 [[135,32,'A'],[14,198,'B'],[340,199,'C'],[136,211,'D']]);
